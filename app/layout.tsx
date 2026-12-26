@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
@@ -28,7 +29,15 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        {children}
+        {process.env.VERCEL_ENV === "production" && (
+          <Script
+            src="https://pebble.overlord.host/api/script.js?siteId=d161ebe63c1e"
+            strategy="afterInteractive"
+          />
+        )}
+      </body>
     </html>
   );
 }
